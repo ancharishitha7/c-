@@ -1,18 +1,32 @@
-// gcd of 2 numbers
-#include<stdio.h>
+// Calculate the greatest common divisor (GCD) of two integers.
+#include <stdio.h>
+
 int gcd(int a, int b);
-int main(){
-int a, GCD, b;
-printf("enter a value");
-scanf("%d",&a);
-printf("enter b value");
-scanf("%d",&b);
-GCD=gcd(a,b);
-printf("the gcd of 2 numbers is %d",a,b,GCD);
+
+int main(void) {
+    int a, b;
+
+    printf("Enter the first value: ");
+    if (scanf("%d", &a) != 1) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    printf("Enter the second value: ");
+    if (scanf("%d", &b) != 1) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    int result = gcd(a, b);
+    printf("The GCD of %d and %d is %d.\n", a, b, result);
+
+    return 0;
 }
-int gcd(int a, int b){
-if(b==0)
-return a;
-else
-return gcd(b,a%b);
+
+int gcd(int a, int b) {
+    if (b == 0) {
+        return a;
+    }
+    return gcd(b, a % b);
 }
